@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>文生图混搭 · Image Studio</title>
+    <link rel="stylesheet" href="/mix.css" />
+  <link rel="stylesheet" href="/text-models.css"></head>
+  <body>
+    <header class="top">
+      <strong>Image Studio</strong>
+      <nav aria-label="工作区">
+        <a href="/#assets">资产库</a><a href="/#studio">创作工作台</a
+        ><a aria-current="page" href="/mix">混搭</a><a href="/#prompts">Prompt 管理</a
+        ><a href="/#builtin-prompts">内置提示词</a>
+      </nav>
+    </header>
+    <main>
+      <header class="pagehead">
+        <h1>文生图混搭</h1>
+        <button id="sourceToggle" aria-controls="sourcePanel" aria-expanded="false">选择来源</button>
+        <a id="queueLink" href="/#prompts">查看待拍</a>
+      </header>
+      <div class="layout">
+        <aside id="sourcePanel" class="panel" aria-labelledby="sourceHeading">
+          <header class="panel-head">
+            <h2 id="sourceHeading">数据源</h2>
+            <small id="scope"></small><button class="text" id="reload">刷新</button>
+          </header>
+          <div class="source-scroll">
+            <div id="collections"></div>
+            <section class="dimension-picker" aria-label="选择混搭维度">
+              <header><h3>人像十维</h3><small id="axis-count"></small><button id="clear-axes" class="text">清空</button></header>
+              <div id="axis-picker"></div>
+            </section>
+            <details class="import">
+              <summary>添加本地词库</summary>
+              <label
+                >导入文生图 JSON 词库 <input id="file" type="file" accept=".json,application/json"
+              /></label>
+              <details>
+                <summary>文件格式</summary>
+                <pre>
+{"name":"场景词库","items":[{"title":"雨后街头","mode":"text2img","parts":{"场景":"雨后的石板路上有倒影。"}}]}</pre>
+              </details>
+              <small id="importStatus" role="status"></small>
+            </details>
+          </div>
+        </aside>
+        <section id="result" class="panel" aria-label="当前混搭">
+          <div class="mix-materials" role="group" aria-label="固定混搭维度">
+            <div><button id="pick-text-model">选择文字模特</button> <button id="clear-text-model" aria-label="取消选用文字模特" hidden>取消选用</button></div>
+            <div><button id="pick-text-scene">选择文字场景</button> <button id="clear-text-scene" aria-label="取消选用文字场景" hidden>取消选用</button></div>
+            <div><button id="pick-text-pose">选择姿势＋表情</button> <button id="clear-text-pose" aria-label="取消选用姿势＋表情" hidden>取消选用</button></div>
+            <div><button id="pick-text-style">选择文字风格</button> <button id="clear-text-style" aria-label="取消选用文字风格" hidden>取消选用</button></div>
+          </div>
+          <div id="empty" role="status">正在读取来源…</div>
+          <div id="preview" hidden>
+            <header id="feature"></header>
+            <div class="viewtabs" aria-label="预览内容">
+              <button id="logicTab" aria-pressed="true">混排过程</button
+              ><button id="textTab" aria-pressed="false">完整提示词</button>
+            </div>
+            <div class="preview-scroll" id="previewScroll">
+              <section id="logic" aria-label="混排过程">
+                <div id="flowChart">
+                  <svg id="wires" aria-hidden="true"></svg>
+                  <div id="origins"></div>
+                  <div id="routes" aria-label="查看维度来源"></div>
+                </div>
+                <article id="trace"></article>
+              </section>
+              <div id="full" hidden><pre></pre></div>
+            </div>
+          </div>
+          <footer>
+            <div class="mix-status">
+              <small id="feedback" role="status"></small>
+              <button id="undo-outfit" class="text" hidden>换回上一套</button>
+            </div>
+            <div class="actions">
+              <button id="reroll" disabled>整组重抽</button>
+              <button id="swap-outfit" aria-describedby="feedback" disabled>只换服装</button>
+              <button class="primary" id="save" disabled>加入待拍</button>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </main>
+    <script src="/text-models.js"></script>
+<script src="/mix.js"></script>
+  </body>
+</html>

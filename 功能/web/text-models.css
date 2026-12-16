@@ -1,0 +1,26 @@
+dialog.text-model-dialog { box-sizing:border-box; width:min(32rem,94vw); max-height:82dvh; padding:1rem; overflow:auto; color:#22332c; background:white; border:1px solid #cbd4cc; border-radius:12px; }
+.text-model-dialog::backdrop { background:#14231966; }
+.text-model-dialog header { display:flex; align-items:center; justify-content:space-between; margin-bottom:.7rem; }
+.text-model-dialog input,.text-model-dialog textarea { display:block; width:100%; box-sizing:border-box; margin:.5rem 0; padding:.5rem; font:inherit; }
+.text-model-dialog section { padding:.65rem 0; border-top:1px solid #dae2da; }
+.text-model-dialog p { margin:.5rem 0; white-space:pre-wrap; }
+#view-prompts { grid-template-rows:auto minmax(0,1fr); gap:8px; }
+#material-sections { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
+#material-sections [aria-pressed=true] { background:#24573e; color:white; }
+#materials-panel { overflow:auto; min-height:0; padding:12px 16px; }
+#materials-panel header { display:flex; align-items:center; gap:8px; }
+#materials-search { width:min(24rem,60%); }
+#materials-list section { padding:12px 0; border-bottom:1px solid #d4ded7; }
+#materials-list p { white-space:pre-wrap; margin:5px 0 8px; }
+#materials-list button+button { margin-left:6px; }
+.text-model-dialog select:not([hidden]) { margin:.5rem 0; }
+.material-quick { display:inline-flex; gap:5px; align-items:center; flex-wrap:wrap; }
+.material-quick .material-saved { color:#276544; background:#eaf4ed; border-color:#bfd8c7; opacity:1; }
+.material-quick [role=status] { font-size:.85em; color:#88472e; }
+.material-quick [role=status]:empty { display:none; }
+.material-model-preview { display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap; margin-bottom:6px; }
+.material-model-preview > div:last-child { flex:1 1 12rem; min-width:0; overflow-wrap:anywhere; }
+.material-source-images { display:flex; gap:6px; max-width:100%; overflow-x:auto; align-items:center; }
+.material-source-images a { flex:none; display:block; border:1px solid #d4ded7; border-radius:6px; overflow:hidden; background:#f2f4f0; }
+.material-source-images img { width:104px; height:128px; display:block; object-fit:contain; }
+.material-source-images small { color:#617066; }

@@ -1,0 +1,25 @@
+{
+  "image": {
+    "primary": "gpt-image-2.6-sunburst",
+    "fallbacks": [],
+    "draft": {
+      "primary": "gpt-image-2.6-flare",
+      "fallbacks": []
+    },
+    "legacy": {
+      "primary": "gpt-image-2",
+      "fallbacks": []
+    }
+  },
+  "defaultTextProfile": "astra",
+  "textProfiles": {
+    "sol": {
+      "primary": "gpt-6.2-sol",
+      "fallbacks": []
+    },
+    "astra": {
+      "primary": "gpt-6.3-astra",
+      "fallbacks": ["gpt-6.2-astra", "gpt-6.2-sol"]
+    }
+  }
+}

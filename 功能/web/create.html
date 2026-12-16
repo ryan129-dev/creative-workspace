@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>人像历史记录 · Image Studio</title>
+  <link rel="stylesheet" href="/create.css">
+  <script defer src="/create.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><i data-icon="aperture"></i>Image Studio</a>
+    <nav aria-label="工作区">
+      <a href="/#assets">资产库</a><a href="/#studio">创作工作台</a><a href="/mix">混搭</a>
+      <a href="/#prompts">Prompt 管理</a><a href="/#builtin-prompts">内置提示词</a>
+    </nav>
+    <a class="queue" href="/#prompts"><i data-icon="tray"></i>查看待拍<i data-icon="external"></i></a>
+  </header>
+  <main id="results">
+    <header class="pageHead">
+      <h1>人像历史记录</h1>
+      <button id="refresh" class="icon" title="刷新记录" aria-label="刷新记录"><i data-icon="refresh"></i></button>
+      <a class="primary" href="/mix">去混搭<i data-icon="right"></i></a>
+    </header>
+    <div id="historyTools" hidden>
+      <button class="icon" id="backBatch" aria-label="向左浏览批次"><i data-icon="left"></i></button>
+      <div id="batches" role="group" aria-label="选择批次"></div>
+      <button class="icon" id="nextBatch" aria-label="向右浏览批次"><i data-icon="right"></i></button>
+    </div>
+    <p id="syncStatus" class="error" role="status" hidden></p>
+    <div class="empty" id="batchInfo" role="status">正在读取历史记录…</div>
+    <section id="output" hidden>
+      <header class="resultHead">
+        <h2 id="batchTitle"></h2><small id="saved"></small>
+      </header>
+      <div id="drafts"></div>
+      <p id="warnings" class="error" hidden></p>
+    </section>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewerTitle">
+    <header><h2 id="viewerTitle"></h2><button id="close" class="icon" aria-label="关闭"><i data-icon="close"></i></button></header>
+    <div id="viewerContent"></div>
+    <footer id="viewerActions"></footer>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "角色三视图"
+  short_description: "用一张角色参考图制作方形正侧背定妆表，并归入漫剧角色资产库"
+  default_prompt: "用 $character-three-view 把我选定的角色图做成三视图，存到漫剧角色资产。"
